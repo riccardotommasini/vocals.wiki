@@ -147,11 +147,52 @@ WHERE {
     FILTER(?stream = :MilanTrafficStream)
 }
 ~~~
-## 2- Using VoCaLS Service Descriptor(vsd) to describe service an RDF Stream 
+## 3- Using VoCaLS Service Descriptor(vsd) to describe service an RDF Stream ##
+As shown in the below listing, VoCaLS Service Descriptor is used to descibe streaming services, there capabilities as well as relating streams to service 
 
-- How frequently is the stream content produced?
-- Where is located the vocabulary describing the stream content?
-- Where can I access the real-time stream?
-- Where can I access the stream as a static dataset?
-- Where can I access the history of the historical stream as a static dataset?
-- Where can I access the stream starting from a point in the past?
+`:MilanTrafficStream` is processed and produced by `:RSPEngine` which is a `vsd:ProcessingService`, on the other hand `:CadornaTrafficStream` is published by a `:TripleWave` a `vsd:PublishingService`.
+For each of the services defined, a list of features are defined, which make easier to discover and select service.
+~~~Turtle
+:MilanTrafficStream vsd:registeredBy :RSPEngine .
+:CadornaTrafficStream vsd:publishedBy :Triplewave .
+:RSPEngine a vsd:ProcessingService ; 
+	vsd:hasFeature vsd:event_time ;
+	vsd:hasFeature vsd:internal_time_controll ;
+	vsd:hasFeature vsd:periodic ;
+	vsd:hasFeature vsd:filtering ;
+	vsd:hasFeature vsd:windowing ;
+	vsd:availableGraphs :G11 , :G21 ;
+	vsd:resultFormat frmt:N3 ; 
+	vsd:rspEndpoint "http://example.org/rspEndpoint" .
+
+:Triplewave a vsd:PublishingService ; 
+	vsd:hasFeature vsd:replaying ;
+	vsd:hasFeature vsd:filtering ;
+	vsd:hasFeature vsd:union ;
+	vsd:hasFeature vsd:external_time_control ;
+	vsd:resultFormat frmt:JSON-LD . 
+~~~
+With VoCaLS Service Descriptor module, we can answer to question like
+- What are the available streaming services?
+~~~SPARQL
+SELECT ?service  
+WHERE { 
+    ?service a vsd:StreamingService .
+}
+~~~
+- What are the capabilities/features of a streaming service? 
+~~~SPARQL
+SELECT ?service  ?feature
+WHERE { 
+    ?service a vsd:StreamingService ; vsd:hasFeature ?feature.
+}
+~~~
+- Which service describe, publish and/or register a stream ?
+~~~SPARQL
+SELECT ?service 
+WHERE { 
+    ?service a vsd:StreamingService .
+    ?stream a vocals:Stream ; vsd:registeredBy ?service .
+    FILTER(?stream = :MilanTrafficStream)
+}
+~~~
