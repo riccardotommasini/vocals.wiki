@@ -2,19 +2,20 @@
 ### Prefix ###
 The following list map different ontologies to the prefix used to refere to them. 
 ~~~
-: <http://www.example.org/vocals/examples#>
-owl: <http://www.w3.org/2002/07/owl#>
-rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-xml: <http://www.w3.org/XML/1998/namespace>
-xsd: <http://www.w3.org/2001/XMLSchema#>
-rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      : <http://www.example.org/vocals/examples#>
+owl   : <http://www.w3.org/2002/07/owl#>
+rdf   : <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+xml   : <http://www.w3.org/XML/1998/namespace>
+xsd   : <http://www.w3.org/2001/XMLSchema#>
+rdfs  : <http://www.w3.org/2000/01/rdf-schema#>
+dcat  : <http://www.w3.org/ns/dcat>
+time  : <http://www.w3.org/2006/time#>
+frmt  : <http://www.w3.org/ns/formats/>
+prov  : <http://www.w3.org/ns/prov#>
+sao   : <http://purl.oclc.org/NET/UNIS/sao/sao#>
+vsd   : <http://w3id.org/rsp/vocals-sd#>
+vprov : <http://w3id.org/rsp/vocals-prov#>
 vocals: <http://w3id.org/rsp/vocals#>
-vprov: <http://w3id.org/rsp/vocals-prov#>
-vsd: <http://w3id.org/rsp/vocals-sd#>
-dcat: <http://www.w3.org/ns/dcat>
-time: <http://www.w3.org/2006/time#>
-frmt: <http://www.w3.org/ns/formats/>
-prov: <http://www.w3.org/ns/prov#>
 ~~~
 ## 1- Using VoCaLS Core to describe RDF Stream ##
 The following block of code shows how could VoCaLS Core module be used to provide metadata about the stream and different endpoints available for consumption.
