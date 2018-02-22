@@ -208,7 +208,10 @@ In this example, we will show how can we use VoCaLS to describe stream generated
 :CadornaTrafficSensor a ssn:SensingDevice ; 
     ssn:observes :TrafficFlow ;
     ssn:implements :TrafficFlowSensing .
-:CadornaTrafficSensorOutput a ssn:SensorOutput .
+:CadornaTrafficSensorOutput a ssn:SensorOutput, sao:StreamEvent ;
+    prov:used :CadornaTrafficFlow .
+:CadornaTrafficFlow a ssn:ObservationValue, sao:StreamData
+    prov:wasDerivedFrom :CadornaTrafficObservation .
 :CadornaTrafficObservation a ssn:Observation, vsd:TimeVaryingGraph ; 
     ssn:observedProperty :TrafficFlow ;
     ssn:observationResult :CadornaTrafficSensorOutput .
