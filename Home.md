@@ -16,7 +16,7 @@ time: <http://www.w3.org/2006/time#>
 frmt: <http://www.w3.org/ns/formats/>
 prov: <http://www.w3.org/ns/prov#>
 ~~~
-## 1- Using VoCaLS Core(vocals) to describe RDF Stream ##
+## 1- Using VoCaLS Core to describe RDF Stream ##
 The following block of code shows how could VoCaLS Core module be used to provide metadata about the stream and different endpoints available for consumption.
 
 In this example, VoCaLS Core module is used to descirbe `:MilanTrafficStream`, an RDF  stream that is derived from other streams produced by traffic sensors spread around the city.
@@ -67,7 +67,7 @@ WHERE {
 }
 ~~~
 
-## 2- Using VoCaLS Provenance(vprov) to track the provenance of an RDF Stream 
+## 2- Using VoCaLS Provenance to track the provenance of an RDF Stream 
 Back to our Milan traffic stream, the following listing shows and provide a good description of how the `:MilanTafficStream` was created and how does it evolove.
 
  `:MilanTafficStream` is constructed by aggregation different streams produced by traffic sensors spread around the city, the process of is represented as a `vprov:Task`, which contains a sequence of `vprov:Operator`s. 
@@ -96,8 +96,8 @@ Back to our Milan traffic stream, the following listing shows and provide a good
 	prov:uses :W2 ;
 	vprov:precededBy :WindowOp1 ;
 	vprov:precededBy :WindowOp2 .
-:instant1 a time:Instant .
-:instant2 a time:Instant .
+:instant1 a time:Instant ; time:inXSDDateTimeStamp  2017-04-12T10:30:00+00:00.
+:instant2 a time:Instant ; time:inXSDDateTimeStamp  2017-04-12T10:32:00+00:00.
 :W1 a vsd:Window ; 
 	prov:wasGeneratedBy :WindowOp1 ;
 	vsd:namedGraph :G11 , :G12 ;
@@ -147,7 +147,7 @@ WHERE {
     FILTER(?stream = :MilanTrafficStream)
 }
 ~~~
-## 3- Using VoCaLS Service Descriptor(vsd) to describe service an RDF Stream ##
+## 3- Using VoCaLS Service Descriptor to describe service an RDF Stream ##
 As shown in the below listing, VoCaLS Service Descriptor is used to descibe streaming services, there capabilities as well as relating streams to service 
 
 `:MilanTrafficStream` is processed and produced by `:RSPEngine` which is a `vsd:ProcessingService`, on the other hand `:CadornaTrafficStream` is published by a `:TripleWave` a `vsd:PublishingService`.
